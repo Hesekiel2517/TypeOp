@@ -1,0 +1,94 @@
+{
+  "fixture": "typeop_transform",
+  "fixtureVersion": 1,
+  "_readme": [
+    "SHARED FIXTURE — this file exists identically in the TypeOp kit and in the",
+    "IES/LMS Viz Kit and is checked in BOTH suites against the same numbers.",
+    "Two tests, one truth: if one side drifts from the",
+    "convention, a test fails immediately.",
+    "",
+    "Whoever changes it changes it in both kits — otherwise the",
+    "handshake is broken and nobody notices."
+  ],
+  "convention": {
+    "layout": "row-major",
+    "applies_to": "column vectors: p' = M * p",
+    "translation_elements": [3, 7, 11],
+    "last_row": "conventionally 0 0 0 1 — not validated, ignored when applied",
+    "note": "An M applied transposed passes the pure-translation anchor test but fails the rotation probes."
+  },
+  "document": {
+    "version": 1,
+    "blocks": [
+      {
+        "type": "paragraph",
+        "align": "center",
+        "runs": [{"text": "250 lx"}],
+        "transform": [1.0, 0.0, 0.0, 0.0,
+                      0.0, 1.0, 0.0, 0.0,
+                      0.0, 0.0, 1.0, 0.0,
+                      0.0, 0.0, 0.0, 1.0]
+      },
+      {
+        "type": "paragraph",
+        "align": "center",
+        "runs": [{"text": "100 lx"}],
+        "transform": [1.0, 0.0, 0.0, 2.5,
+                      0.0, 1.0, 0.0, 0.75,
+                      0.0, 0.0, 1.0, -1.25,
+                      0.0, 0.0, 0.0, 1.0]
+      },
+      {
+        "type": "paragraph",
+        "align": "center",
+        "runs": [{"text": "50 lx"}],
+        "transform": [0.0, 0.0, 1.0, 0.0,
+                      0.0, 1.0, 0.0, 0.0,
+                      -1.0, 0.0, 0.0, 0.0,
+                      0.0, 0.0, 0.0, 1.0]
+      }
+    ]
+  },
+  "expected": [
+    {
+      "block": 0,
+      "label": "identity",
+      "anchor": [0.0, 0.0, 0.0],
+      "probes": [
+        {"local": [0.0, 0.0, 0.0], "world": [0.0, 0.0, 0.0]},
+        {"local": [1.0, 0.0, 0.0], "world": [1.0, 0.0, 0.0]},
+        {"local": [0.0, 1.0, 0.0], "world": [0.0, 1.0, 0.0]},
+        {"local": [0.0, 0.0, 1.0], "world": [0.0, 0.0, 1.0]}
+      ]
+    },
+    {
+      "block": 1,
+      "label": "pure translation (2.5, 0.75, -1.25)",
+      "anchor": [2.5, 0.75, -1.25],
+      "probes": [
+        {"local": [0.0, 0.0, 0.0], "world": [2.5, 0.75, -1.25]},
+        {"local": [1.0, 0.0, 0.0], "world": [3.5, 0.75, -1.25]},
+        {"local": [0.0, 1.0, 0.0], "world": [2.5, 1.75, -1.25]},
+        {"local": [0.0, 0.0, 1.0], "world": [2.5, 0.75, -0.25]}
+      ]
+    },
+    {
+      "block": 2,
+      "label": "90 degrees about Y",
+      "anchor": [0.0, 0.0, 0.0],
+      "probes": [
+        {"local": [0.0, 0.0, 0.0], "world": [0.0, 0.0, 0.0]},
+        {"local": [1.0, 0.0, 0.0], "world": [0.0, 0.0, -1.0]},
+        {"local": [0.0, 1.0, 0.0], "world": [0.0, 1.0, 0.0]},
+        {"local": [0.0, 0.0, 1.0], "world": [1.0, 0.0, 0.0]}
+      ]
+    }
+  ],
+  "anchor_rule": {
+    "x": "follows the paragraph align: left = start of line, center = middle of the widest line, right = end of line",
+    "y": "baseline of the FIRST line (also for multi-line blocks)",
+    "z": "0",
+    "note": "The anchor lives in TypeOp and not on the IES side, because only TypeOp knows the text width."
+  },
+  "tolerance": 1e-09
+}
